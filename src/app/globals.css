@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #6f8f72;
+  --secondary: #9caf88;
+  --accent: #f59e0b;
+  --background: #f4f7f1;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --border: #e2e8f0;
+}
+
+* { border-color: var(--border); }
+html { scroll-behavior: smooth; }
+body {
+  background:
+    radial-gradient(circle at top left, rgb(156 175 136 / 18%), transparent 34rem),
+    var(--background);
+  color: var(--text);
+  font-family: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", Inter, Arial, sans-serif;
+}
+button, a { transition: all 160ms ease; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgb(79 70 229 / 20%);
+  outline-offset: 2px;
+}
+.card { @apply rounded-2xl border border-slate-200 bg-white shadow-[0_8px_30px_rgba(45,70,46,0.07)]; }
+.input { @apply h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none placeholder:text-slate-400 focus:border-[#6f8f72]; }
+.textarea { @apply min-h-24 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none placeholder:text-slate-400 focus:border-[#6f8f72]; }
+.btn-primary { @apply inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#6f8f72] px-5 text-sm font-semibold text-white hover:bg-[#5f7c61] disabled:cursor-not-allowed disabled:opacity-60; }
+.btn-secondary { @apply inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-700 hover:bg-[#eef4ea] disabled:cursor-not-allowed disabled:opacity-60; }
+.label { @apply mb-1.5 block text-sm font-semibold text-slate-700; }
+.table-wrap { @apply overflow-x-auto rounded-2xl border border-slate-200 bg-white; }
+table { @apply w-full text-left text-sm; }
+th { @apply whitespace-nowrap bg-slate-50 px-4 py-3 font-semibold text-slate-600; }
+td { @apply border-t border-slate-100 px-4 py-3 align-middle; }
+.search-field { @apply relative; }
+.search-icon { @apply pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400; }
+.search-input { @apply pl-12; }
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; inset: 0; width: 100%; }
+  .no-print { display: none !important; }
+}
